@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pusapati Geetanjali portfolio</title>
+<meta name="claude:search" content="Colourful personal portfolio of Pusapati Geetanjali, an aspiring AI engineer. Shows a clickable skills graph, projects filterable by agents, RAG and machine learning, work experience, skills, education and contact details.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* colour-blocked bands; the hero graph is clickable and filters the projects */
+:root{--ink:#1d1147;--paper:#fff;--coral:#ff6b5e;--sun:#ffc93c;--aqua:#2ee6c5;--lime:#b5ee4e;--pink:#ff8fd0;--sky:#6cc4ff;
+--hero:#2a1466;--hero-fg:#fff;--bg:#fff7fc;--card:#fff;--fg:#1d1147;--muted:#564a7c;--exp:#d9fbf3;--skillbg:#fff1c9;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero:#1c0d4a;--bg:#120b2b;--card:#21174a;--fg:#f4f0ff;--muted:#bfb4e6;--exp:#0d2f33;--skillbg:#2e2140;color-scheme:dark}}
+:root[data-theme="dark"]{--hero:#1c0d4a;--bg:#120b2b;--card:#21174a;--fg:#f4f0ff;--muted:#bfb4e6;--exp:#0d2f33;--skillbg:#2e2140;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:1080px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,8vw,5.4rem);font-weight:800;letter-spacing:-.02em}
+h1 span{display:block;color:var(--sun)}
+h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:28px}
+h3{font-size:1.25rem}
+p{margin:0} ul{margin:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px}
+nav a{color:var(--hero-fg);text-decoration:none;font-weight:500;padding:5px 14px;border-radius:99px;border:2px solid #ffffff33}
+nav a:hover{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding-block:36px 56px}
+.intro>*{min-width:0}
+.hello{display:inline-block;background:var(--aqua);color:var(--ink);font-weight:700;padding:4px 14px;border-radius:99px;transform:rotate(-3deg);margin-bottom:18px}
+.typing{font:600 clamp(1.3rem,3vw,1.8rem) var(--display);margin-top:16px;min-height:2.4em}
+.typing b{color:var(--pink)}
+.lead{max-width:52ch;opacity:.85}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{font:700 1rem var(--body);padding:12px 22px;border-radius:99px;border:2px solid var(--ink);background:var(--sun);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.c{background:var(--coral)} .btn.a{background:var(--aqua)}
+.graph{width:100%;height:auto;overflow:visible}
+.graph line{stroke:#ffffff66;stroke-width:3;stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+.graph text{font:700 17px var(--body);fill:var(--ink);text-anchor:middle}
+.float{animation:float 6s ease-in-out infinite}
+.graph a{cursor:pointer} .graph a:hover circle{stroke:#fff;stroke-width:6}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.ticker{background:var(--coral);color:var(--ink);overflow:hidden;font:800 1.4rem var(--display);white-space:nowrap}
+.ticker div{display:inline-flex;animation:slide 28s linear infinite}
+.ticker p{display:flex;gap:24px;align-items:center;padding:12px 12px} .ticker i{font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;padding-block:44px 0}
+.stats p{border-radius:24px;padding:22px;color:var(--ink);font-weight:500}
+.stats b{display:block;font:800 3rem/1 var(--display);margin-bottom:6px}
+section{padding-block:64px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{font:700 .95rem var(--body);padding:9px 18px;border-radius:99px;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.agents{--c:var(--coral)} .rag{--c:var(--aqua)} .ml{--c:var(--lime)}
+.project{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;border:2px solid var(--c);min-width:0;transition:transform .2s,box-shadow .2s}
+.project:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:8px 10px 0 var(--c)}
+.band{display:flex;justify-content:space-between;background:var(--c);color:var(--ink);font-weight:700;padding:10px 20px}
+.body{display:flex;flex-direction:column;gap:12px;padding:20px;flex:1}
+.stack{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin-top:auto}
+.stack li{font-size:.8rem;border:1px solid var(--muted);color:var(--muted);border-radius:99px;padding:1px 10px}
+.project a{color:var(--fg);font-weight:700}
+.expband{background:var(--exp)}
+.timeline{list-style:none;padding:0;display:grid;gap:22px}
+.timeline>li{background:var(--card);border-radius:22px;padding:24px;border-left:14px solid var(--sun)}
+.timeline>li:nth-child(2){border-color:var(--pink)} .timeline>li:nth-child(3){border-color:var(--sky)}
+.when{font-weight:700;color:var(--muted)} .org{font-weight:700;margin-bottom:8px}
+.timeline ul{padding-left:18px;max-width:70ch}
+.skillsband{background:var(--skillbg)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px}
+.skill h3{margin-bottom:14px}
+.skill ul{display:flex;flex-wrap:wrap;gap:9px;padding:0;list-style:none}
+.skill li{background:var(--c);color:var(--ink);font-weight:500;border-radius:99px;padding:5px 14px}
+.s0{--c:var(--coral)} .s1{--c:var(--lime)} .s2{--c:var(--sky)} .s3{--c:var(--pink)} .s4{--c:var(--aqua)} .s5{--c:var(--sun)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.edu p{border-top:10px solid var(--c);background:var(--card);border-radius:18px;padding:20px}
+.edu strong{display:block;font:600 1.15rem/1.25 var(--display);margin-bottom:8px} .edu span{color:var(--muted)}
+.contactband{background:var(--pink);color:var(--ink);text-align:center}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+.email{display:block;font:600 clamp(1rem,3.4vw,1.8rem) var(--display);overflow-wrap:anywhere;user-select:all;margin-top:12px}
+footer{background:var(--hero);color:var(--hero-fg);text-align:center;padding:22px 16px;font-size:.9rem}
+@media (max-width:760px){.intro{grid-template-columns:1fr} .graph{max-width:380px;margin:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="intro"><div><p class="hello">Hello, I'm</p><h1>Pusapati <span>Geetanjali</span></h1>
+<p class="typing">I build <b id="typed">AI agents</b></p>
+<p class="lead">Aspiring AI Engineer working in Python, machine learning and generative AI, with experience in web development and technical recruiting.</p>
+<div class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn a" href="https://github.com/pusapatigeetanjali2000-lab" target="_blank" rel="noopener">GitHub</a><a class="btn c" href="https://www.linkedin.com/in/pusapati-geetanjali/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<svg class="graph" viewBox="0 0 400 390" role="group" aria-label="Skills graph. Select Agents, RAG or ML to filter projects."><line x1="200" y1="190" x2="80" y2="80"/><line x1="200" y1="190" x2="320" y2="75"/><line x1="200" y1="190" x2="335" y2="270"/><line x1="200" y1="190" x2="190" y2="335"/><line x1="200" y1="190" x2="62" y2="255"/><g class="float" style="animation-delay:-0s"><circle cx="200" cy="190" r="62" fill="var(--sun)"/><text x="200" y="195">Python</text></g><a href="#projects" data-go="agents" aria-label="Show Agents projects"><g class="float" style="animation-delay:-1s"><circle cx="80" cy="80" r="52" fill="var(--coral)"/><text x="80" y="85">Agents</text></g></a><a href="#projects" data-go="rag" aria-label="Show RAG projects"><g class="float" style="animation-delay:-2s"><circle cx="320" cy="75" r="50" fill="var(--aqua)"/><text x="320" y="80">RAG</text></g></a><a href="#projects" data-go="ml" aria-label="Show ML projects"><g class="float" style="animation-delay:-3s"><circle cx="335" cy="270" r="48" fill="var(--lime)"/><text x="335" y="275">ML</text></g></a><g class="float" style="animation-delay:-4s"><circle cx="190" cy="335" r="42" fill="var(--pink)"/><text x="190" y="340">FastAPI</text></g><g class="float" style="animation-delay:-5s"><circle cx="62" cy="255" r="52" fill="var(--sky)"/><text x="62" y="260">LangGraph</text></g></svg></div></div></header>
+<div class="ticker" aria-hidden="true"><div><p><span>CrewAI</span><i>✦</i><span>LangGraph</span><i>✦</i><span>RAG</span><i>✦</i><span>Neo4j</span><i>✦</i><span>FastAPI</span><i>✦</i><span>ChromaDB</span><i>✦</i><span>TensorFlow</span><i>✦</i><span>Streamlit</span><i>✦</i><span>Docker</span><i>✦</i><span>n8n</span><i>✦</i><span>LlamaIndex</span><i>✦</i><span>Pydantic</span><i>✦</i></p><p><span>CrewAI</span><i>✦</i><span>LangGraph</span><i>✦</i><span>RAG</span><i>✦</i><span>Neo4j</span><i>✦</i><span>FastAPI</span><i>✦</i><span>ChromaDB</span><i>✦</i><span>TensorFlow</span><i>✦</i><span>Streamlit</span><i>✦</i><span>Docker</span><i>✦</i><span>n8n</span><i>✦</i><span>LlamaIndex</span><i>✦</i><span>Pydantic</span><i>✦</i></p></div></div>
+<main>
+<div class="wrap stats">
+<p style="background:var(--sun)"><b>10</b>AI and ML projects</p>
+<p style="background:var(--aqua)"><b>25%</b>faster time-to-hire as a recruiter intern</p>
+<p style="background:var(--lime)"><b>8.0</b>CGPA in B.Tech Computer Science</p>
+</div>
+<section id="projects"><div class="wrap"><h2>Things I've built</h2>
+<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="agents" aria-pressed="false">Agents</button><button type="button" data-f="rag" aria-pressed="false">RAG</button><button type="button" data-f="ml" aria-pressed="false">Machine learning</button></div>
+<div class="grid"><article class="project rag" data-cat="rag"><div class="band"><span>RAG</span><span>Nov 2026</span></div><div class="body"><h3>GraphRAG with Neo4j</h3><p>Chunks movie documents, has an LLM extract entities and relationships, and stores them as a knowledge graph. Questions become Cypher queries, and the connected facts go back to the LLM for the answer.</p><ul class="stack"><li>Python</li><li>GraphRAG</li><li>Neo4j</li></ul></div></article><article class="project agents" data-cat="agents"><div class="band"><span>Agents</span><span>Nov 2026</span></div><div class="body"><h3>Web Researcher Agent</h3><p>An autonomous research agent with a chat interface. It gathers information with Tavily, Google and NewsAPI, then writes structured reports with tracked sources.</p><ul class="stack"><li>Python</li><li>Streamlit</li><li>LangGraph</li><li>Gemini</li></ul></div></article><article class="project agents" data-cat="agents"><div class="band"><span>Agents</span><span>Nov 2026</span></div><div class="body"><h3>Chatbot with Real Memory</h3><p>A conversational assistant that remembers information across turns and sessions, such as the topics a student struggled with or a customer&#x27;s account context.</p><ul class="stack"><li>Python</li><li>Streamlit</li><li>SQL</li></ul><a href="https://github.com/pusapatigeetanjali2000-lab/Chatbot-With-Real-Memory" target="_blank" rel="noopener">View code on GitHub →</a></div></article><article class="project agents" data-cat="agents"><div class="band"><span>Agents</span><span>May 2026</span></div><div class="body"><h3>AI Startup Idea Validator</h3><p>A multi-agent platform that automates research, competitor intelligence and business analysis for a startup idea.</p><ul class="stack"><li>CrewAI</li><li>LangGraph</li><li>Tavily</li><li>GPT-4o</li><li>ChromaDB</li><li>Streamlit</li></ul></div></article><article class="project ml" data-cat="ml"><div class="band"><span>Machine learning</span><span>May 2026</span></div><div class="body"><h3>Multi-Disease Prediction</h3><p>Users enter medical parameters such as blood pressure, glucose or heart rate and receive a preliminary screening result from pre-trained models.</p><ul class="stack"><li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>SQL</li></ul></div></article><article class="project rag" data-cat="rag"><div class="band"><span>RAG</span><span>Apr 2026</span></div><div class="body"><h3>Enterprise RAG Knowledge Intelligence</h3><p>A retrieval-augmented app that reads PDF documents and answers questions about their contents.</p><ul class="stack"><li>Python</li><li>LlamaIndex</li><li>ChromaDB</li><li>Streamlit</li></ul><a href="https://github.com/pusapatigeetanjali2000-lab/Advanced-Enterprise-RAG-Multi-Source-Knowledge-Intelligence" target="_blank" rel="noopener">View code on GitHub →</a></div></article><article class="project agents" data-cat="agents"><div class="band"><span>Agents</span><span>Apr 2026</span></div><div class="body"><h3>Job Application Agents</h3><p>Multiple agents check whether a résumé fits a job post and, if it does not, write a corrected résumé tailored to that role.</p><ul class="stack"><li>Python</li><li>CrewAI</li></ul></div></article><article class="project ml" data-cat="ml"><div class="band"><span>Machine learning</span><span>Mar 2024</span></div><div class="body"><h3>Loan Approval Prediction</h3><p>Predicts loan eligibility by applying several classification algorithms.</p><ul class="stack"><li>Python</li><li>SVM</li><li>XGBoost</li><li>Decision Trees</li><li>Random Forest</li></ul></div></article><article class="project ml" data-cat="ml"><div class="band"><span>Machine learning</span><span>Dec 2023</span></div><div class="body"><h3>Smart Diabetes Diagnosis</h3><p>Led a team building an AI application that detects Type 2 diabetes from healthcare big data and recommends personalised diet and exercise.</p><ul class="stack"><li>Python</li><li>Big Data</li></ul></div></article><article class="project ml" data-cat="ml"><div class="band"><span>Machine learning</span><span>Aug 2023</span></div><div class="body"><h3>Student Grade Prediction</h3><p>A multiclass model that predicts student grades from past exam data.</p><ul class="stack"><li>Python</li><li>SQL</li><li>Machine Learning</li></ul></div></article></div></div></section>
+<section id="experience" class="expband"><div class="wrap"><h2>Where I've worked</h2><ol class="timeline"><li><p class="when">Dec 2025 – Nov 2026</p><h3>Software Engineer</h3><p class="org">Cheapsms.com</p><ul><li>Built and maintained responsive websites with PHP, HTML, CSS, JavaScript and MySQL.</li><li>Integrated Razorpay and Infinite payment gateways and handled backend, database and payment workflows.</li><li>Worked directly with clients to gather requirements, resolve issues and deliver custom web solutions.</li></ul></li><li><p class="when">Mar 2025 – Nov 2025</p><h3>HR Recruiter Intern</h3><p class="org">Webpipl Solutions</p><ul><li>Sourced candidates through Foundit and LinkedIn.</li><li>Automated search workflows for niche technical talent, reducing time-to-hire by 25%.</li><li>Managed recruitment from résumé screening to final-round interviews.</li></ul></li><li><p class="when">Nov 2021 – Jan 2022</p><h3>Machine Learning Intern</h3><p class="org">1STOP.AI, Hyderabad</p><ul><li>Studied supervised learning models and Python-based ML frameworks.</li></ul></li></ol></div></section>
+<section id="skills" class="skillsband"><div class="wrap"><h2>My toolbox</h2><div class="skills"><div class="skill s0"><h3>Generative AI and agents</h3><ul><li>AI Agents</li><li>CrewAI</li><li>LangChain</li><li>RAG</li><li>Graph RAG</li><li>Multimodal RAG</li></ul></div><div class="skill s1"><h3>Machine learning</h3><ul><li>Supervised and unsupervised learning</li><li>recommendation systems</li><li>TensorFlow</li><li>Pandas</li><li>NumPy</li></ul></div><div class="skill s2"><h3>Languages and backend</h3><ul><li>Python</li><li>Asyncio</li><li>FastAPI</li><li>Flask</li><li>Pydantic</li><li>PHP</li><li>SQL</li><li>MySQL</li></ul></div><div class="skill s3"><h3>Frontend and visualisation</h3><ul><li>React</li><li>HTML5</li><li>CSS3</li><li>Matplotlib</li><li>Seaborn</li></ul></div><div class="skill s4"><h3>Operations and tools</h3><ul><li>Docker</li><li>LLMOps</li><li>MLOps</li><li>n8n</li><li>Zapier</li><li>Git</li><li>Jupyter</li><li>VS Code</li><li>Foundit</li><li>Windows</li></ul></div><div class="skill s5"><h3>Working style</h3><ul><li>Teamwork</li><li>adaptability</li><li>communication</li><li>problem solving</li></ul></div></div></div></section>
+<section id="education"><div class="wrap"><h2>Education and certification</h2><div class="edu">
+<p class="s0"><strong>B.Tech, Computer Science</strong><span>Gitam University, Hyderabad · 2019–2023 · CGPA 8.0</span></p>
+<p class="s4"><strong>Certification in Data Science</strong><span>Dr. Reddy's Foundation, Madinaguda · Dec 2023 – Mar 2024</span></p>
+<p class="s3"><strong>Intermediate</strong><span>Sri Chaitanya Junior College, Hyderabad · 2016–2018 · 94%</span></p>
+<p class="s2"><strong>SSC</strong><span>Brahmam Talent High School, Hyderabad · 2015–2016 · GPA 8.5</span></p></div></div></section>
+<section id="contact" class="contactband"><div class="wrap"><h2>Let's build something</h2><p>Email me about AI engineering roles or projects.</p>
+<span class="email" id="email">pusapatigeetanjali2000@gmail.com</span>
+<div class="contact"><button type="button" class="btn" id="copy">Copy email</button><a class="btn a" href="https://www.linkedin.com/in/pusapati-geetanjali/" target="_blank" rel="noopener">Message on LinkedIn</a></div></div></section>
+</main>
+<footer>© 2026 Pusapati Geetanjali</footer>
+<script>
+const buttons=document.querySelectorAll('.filters button');
+function show(f){
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  document.querySelectorAll('.project').forEach(p=>p.hidden=f!=='all'&&p.dataset.cat!==f);
+}
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.f)));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.go)));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const words=['AI agents','RAG applications','ML models','automations'],el=document.getElementById('typed');
+  let w=0,n=words[0].length,d=-1,wait=20;
+  setInterval(()=>{
+    if(wait){wait--;return}
+    n+=d;el.textContent=words[w].slice(0,n);
+    if(n===0){d=1;w=(w+1)%words.length}
+    else if(d===1&&n===words[w].length){d=-1;wait=20}
+  },75);
+}
+const copy=document.getElementById('copy'),email=document.getElementById('email');
+copy.addEventListener('click',()=>{
+  const fail=()=>{const r=document.createRange();r.selectNodeContents(email);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent='Selected, now copy'};
+  navigator.clipboard?navigator.clipboard.writeText(email.textContent).then(()=>copy.textContent='Copied',fail):fail();
+});
+</script>
+</body>
+</html>
